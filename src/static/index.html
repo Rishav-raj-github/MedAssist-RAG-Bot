@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAssist RAG Bot - Clinical Decision Support</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="pulse-dot"></span>
+                <span class="icon">🩺</span>
+                <div>
+                    <h1 class="gradient-text">MedAssist RAG Bot</h1>
+                    <p class="subtitle">Citation-Backed Clinical Query Engine</p>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <span class="badge status-online">System Online</span>
+            </div>
+        </header>
+
+        <!-- Main Layout Split -->
+        <main class="app-main">
+            <!-- Sidebar: Document Ingestor & Inventory -->
+            <section class="sidebar-panel">
+                <div class="glass-card panel-card">
+                    <h2 class="section-title">📂 Document Ingestion</h2>
+                    <p class="section-desc">Parse medical research papers, guidelines, or treatment manuals into the secure vector store.</p>
+                    
+                    <!-- Upload Box -->
+                    <div class="upload-zone" id="uploadZone">
+                        <input type="file" id="fileInput" accept=".pdf,.txt" style="display: none;">
+                        <div class="upload-content">
+                            <span class="upload-icon">📤</span>
+                            <p class="upload-text"><strong>Drag & drop PDF / TXT</strong> or <span class="browse-link">browse</span></p>
+                            <p class="upload-subtext">Max file size: 10MB</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Manual text addition -->
+                    <details class="manual-details">
+                        <summary>✍️ Paste Raw Medical Text</summary>
+                        <div class="manual-input-box">
+                            <input type="text" id="manualTitle" placeholder="Document source title (e.g. WHO Guideline 2026)">
+                            <textarea id="manualText" placeholder="Paste guidelines or drug descriptions here..."></textarea>
+                            <button id="btnManualSubmit" class="btn-secondary">Index Text</button>
+                        </div>
+                    </details>
+                    
+                    <div id="ingestStatus" class="status-message"></div>
+                </div>
+
+                <!-- Active Inventory -->
+                <div class="glass-card panel-card inventory-card">
+                    <h2 class="section-title">🗃️ Active Knowledge Base</h2>
+                    <div id="sourcesList" class="sources-list">
+                        <p class="empty-message">No active sources loaded.</p>
+                    </div>
+                    <button id="btnRefreshSources" class="btn-refresh">🔄 Refresh Database Inventory</button>
+                </div>
+            </section>
+
+            <!-- Chat & Clinical Query Panel -->
+            <section class="chat-panel">
+                <div class="glass-card chat-card">
+                    <div class="chat-header">
+                        <h2>💬 Clinical Consultation Portal</h2>
+                        <span class="disclaimer-badge">Clinical Helper Mode</span>
+                    </div>
+
+                    <!-- Disclaimer Alert -->
+                    <div class="clinical-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <p><strong>Clinical Disclaimer:</strong> Experimental AI tool. Verify all citations and drug data manually before making medical assessments.</p>
+                    </div>
+
+                    <!-- Chat Messages Viewport -->
+                    <div id="chatViewport" class="chat-viewport">
+                        <div class="chat-message assistant-message">
+                            <div class="message-content">
+                                Hello. I am your clinical decision support assistant. You can upload medical guidelines on the left panel, and ask me questions here.
+                                Answers are synthesized strictly from your uploaded files and include detailed citation footnotes.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-area">
+                        <input type="text" id="queryInput" placeholder="Enter patient symptoms, drug queries, or clinical questions..." autocomplete="off">
+                        <button id="btnSubmitQuery" class="btn-primary">
+                            <span>Analyze</span>
+                            <span class="send-icon">➔</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

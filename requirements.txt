@@ -5,3 +5,5 @@ langchain-google-genai
 chromadb
 pydantic
 python-dotenv
+pypdf
+python-multipart
